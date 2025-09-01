@@ -41,6 +41,17 @@ npm run cli path/to/your/image.jpg -- -i "What objects are in this image?"
 npm run cli path/to/your/image.jpg -- -v
 ```
 
+example:
+```bash
+$ npm run cli images/1.png
+
+> fastvlm-webgpu@0.0.0 cli
+> node cli/describe-image.mjs images/1.png
+
+The image is a screenshot of a social media application interface featuring a woman with long hair smiling at the camera, wearing a yellow tank top. The background appears blurred, focusing attention on her face. On the right side of the screen, there are three icons: "Social," "Bio," and "Share." Below these icons, there are two buttons labeled "Photo" and "Profile Photo." At the bottom left corner, the word "Hello" is displayed prominently. The overall design suggests that this is an Instagram profile page.
+
+```
+
 ## CLI Documentation
 
 See [cli/README.md](cli/README.md) for detailed CLI usage instructions.

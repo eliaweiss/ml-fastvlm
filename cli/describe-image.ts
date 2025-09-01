@@ -52,6 +52,9 @@ class ImageDescriber {
       throw new Error(`Image file not found: ${imagePath}`);
     }
 
+    // Start timing the inference
+    const startTime = performance.now();
+
     // Load and process the image
     if (verbose) console.log(`Loading image: ${imagePath}`);
     const rawImg = await RawImage.read(imagePath);
@@ -103,6 +106,16 @@ class ImageDescriber {
 
     if (verbose && streamed) {
       console.log(); // New line after streaming
+    }
+
+    // Calculate and display timing
+    const endTime = performance.now();
+    const totalTime = ((endTime - startTime) / 1000).toFixed(2);
+    
+    if (verbose) {
+      console.log(`\nInference completed in ${totalTime}s`);
+    } else {
+      console.log(`\n[Inference time: ${totalTime}s]`);
     }
 
     return decoded[0].trim();
